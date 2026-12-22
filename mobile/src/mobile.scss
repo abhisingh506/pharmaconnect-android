@@ -1,0 +1,17 @@
+/* Phone app only. Capacitor sets --safe-area-inset-* for the status bar, the gesture bar and the keyboard. */
+:root {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+html, body { height: 100%; overscroll-behavior-y: none; }
+body { box-sizing: border-box; padding: var(--sat) 0 var(--sab); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+pc-root { display: block; min-height: 100%; }
+/* Taps, not text selection, on controls. */
+button, .btn, .rail, .topbar { user-select: none; }
+/* 16px stops the page zooming when a field gets focus. */
+input, select, textarea { font-size: 16px; }
+.topbar { top: var(--sat) !important; }
+.rail { top: 0 !important; height: 100dvh !important; padding-top: calc(var(--sat) + .75rem) !important; padding-bottom: calc(var(--sab) + .75rem) !important; }
+/* Full-height screens leave room for the system bars. */
+.chat-layout, .status-layout, .catalog-layout, .shop { height: calc(100dvh - var(--topbar-h) - var(--sat) - var(--sab)) !important; }
+.connect { min-height: calc(100dvh - var(--sat) - var(--sab)); }
